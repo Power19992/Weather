@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天氣儀表板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-clear-day">
+  <div class="bg-fx" id="bgFx" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot"></span>天氣儀表板</div>
+
+      <div class="search">
+        <input id="searchInput" type="text" placeholder="輸入城市或地區，例如：台中、高雄、Tokyo、London" autocomplete="off" aria-label="搜尋地區">
+        <button id="searchBtn" class="btn primary">搜尋</button>
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+
+      <div class="actions">
+        <button id="locateBtn" class="btn" title="使用目前位置">📍 目前位置</button>
+        <button id="unitBtn" class="btn" title="切換 °C / °F">°C</button>
+        <button id="refreshBtn" class="btn icon-btn" title="立即更新">⟳</button>
+      </div>
+    </header>
+
+    <div class="recent" id="recent"></div>
+    <div id="status" class="status" hidden></div>
+
+    <main class="grid">
+      <!-- 目前天氣 -->
+      <section class="card hero">
+        <div class="hero-left">
+          <div class="place" id="place">—</div>
+          <div class="sub" id="localTime">—</div>
+          <div class="temp-row">
+            <span class="cur-icon" id="curIcon">⛅</span>
+            <span class="temp" id="curTemp">--</span>
+          </div>
+          <div class="desc" id="curDesc">載入中…</div>
+          <div class="sub" id="curRange"></div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+      </section>
+
+      <!-- 日出日落 -->
+      <section class="card sun">
+        <h3>日出・日落</h3>
+        <svg viewBox="0 0 220 120" class="sun-arc">
+          <path d="M20 105 A90 90 0 0 1 200 105" class="arc-bg"/>
+          <path id="arcDone" d="M20 105 A90 90 0 0 1 200 105" class="arc-done"/>
+          <line x1="10" y1="105" x2="210" y2="105" class="horizon"/>
+          <circle id="sunDot" cx="20" cy="105" r="8" class="sun-dot"/>
+        </svg>
+        <div class="sun-times">
+          <div><span class="lbl">日出</span><b id="sunrise">--:--</b></div>
+          <div class="center"><span class="lbl">日照長度</span><b id="daylen">--</b></div>
+          <div class="right"><span class="lbl">日落</span><b id="sunset">--:--</b></div>
+        </div>
+      </section>
+
+      <!-- 空氣品質 -->
+      <section class="card aqi">
+        <h3>空氣品質（US AQI）</h3>
+        <div class="aqi-main">
+          <span class="aqi-val" id="aqiVal">--</span>
+          <span class="aqi-lvl" id="aqiLvl">—</span>
+        </div>
+        <div class="aqi-bar"><span id="aqiMarker"></span></div>
+        <div class="aqi-sub">
+          <div><span class="lbl">PM2.5</span><b id="pm25">--</b></div>
+          <div><span class="lbl">PM10</span><b id="pm10">--</b></div>
+          <div><span class="lbl">臭氧</span><b id="o3">--</b></div>
+        </div>
+      </section>
+
+      <!-- 逐時預報 -->
+      <section class="card hourly">
+        <div class="card-head">
+          <h3>未來 24 小時</h3>
+          <div class="legend"><span class="lg-line"></span>溫度 <span class="lg-bar"></span>降雨機率</div>
+        </div>
+        <div class="chart-wrap"><canvas id="hourlyChart"></canvas></div>
+      </section>
+
+      <!-- 7 日預報 -->
+      <section class="card daily">
+        <h3>7 日預報</h3>
+        <div id="dailyList" class="daily-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>資料來源：Open-Meteo 天氣與空氣品質 API</span>
+      <span id="updated">尚未更新</span>
+      <span id="countdown"></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
